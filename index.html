@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>血细胞计数板计算器</title>
+    <style>
+        body { font-family: Arial; max-width: 500px; margin: 0 auto; padding: 20px; }
+        .input-group { margin: 15px 0; }
+        label { display: block; margin-bottom: 5px; }
+        input { width: 100%; padding: 8px; margin: 5px 0; }
+        button { width: 100%; padding: 10px; background: #4CAF50; color: white; border: none; cursor: pointer; }
+        .result { margin-top: 20px; padding: 15px; background: #f0f0f0; }
+    </style>
+</head>
+<body>
+    <h2>血细胞计数板计算器</h2>
+    
+    <div class="input-group">
+        <label>4个大方格活细胞数:</label>
+        <input type="number" id="a">
+    </div>
+    
+    <div class="input-group">
+        <label>细胞悬液体积(mL):</label>
+        <input type="number" id="b" step="0.1">
+    </div>
+    
+    <div class="input-group">
+        <label>台盼蓝稀释倍数:</label>
+        <input type="number" id="c">
+    </div>
+    
+    <div class="input-group">
+        <label>单个样本细胞数量:</label>
+        <input type="number" id="d">
+    </div>
+    
+    <div class="input-group">
+        <label>单个样本体积(μL):</label>
+        <input type="number" id="e" step="0.1">
+    </div>
+    
+    <div class="input-group">
+        <label>样本数:</label>
+        <input type="number" id="f">
+    </div>
+    
+    <button onclick="calculate()">计算</button>
+    
+    <div id="result" class="result">
+        <h3>计算结果：</h3>
+        <p id="totalCells"></p>
+        <p id="originalVolume"></p>
+        <p id="solventVolume"></p>
+    </div>
+
+    <script>
+        function calculate() {
+            const a = parseInt(document.getElementById('a').value) || 0;
+            const b = parseFloat(document.getElementById('b').value) || 0;
+            const c = parseInt(document.getElementById('c').value) || 0;
+            const d = parseInt(document.getElementById('d').value) || 0;
+            const e = parseFloat(document.getElementById('e').value) || 0;
+            const f = parseInt(document.getElementById('f').value) || 0;
+            
+            const z = a/4 * 10000 * c * b;
+            const allneedvolumn_mL = e * f / 1000;
+            const allneedcells = f * d;
+            const formerC_mL = z / b;
+            const needformerC_mL = allneedcells / formerC_mL;
+            const needsolventvolumn_mL = allneedvolumn_mL - needformerC_mL;
+            
+            document.getElementById('totalCells').textContent = '活细胞总数: ' + z.toFixed(0);
+            document.getElementById('originalVolume').textContent = '需要细胞悬液: ' + needformerC_mL.toFixed(4) + ' mL';
+            document.getElementById('solventVolume').textContent = '需要溶剂: ' + needsolventvolumn_mL.toFixed(4) + ' mL';
+        }
+    </script>
+</body>
+</html>
